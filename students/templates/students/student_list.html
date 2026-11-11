@@ -4,6 +4,11 @@
 
 {% block content %}
     <h1>Liste des étudiants</h1>
+    <form method="get" action="{% url 'students:list' %}">
+        <input type="text" name="q" value="{{ query }}" placeholder="Rechercher un nom ou un prénom">
+        <button type="submit">Rechercher</button>
+        {% if query %}<a href="{% url 'students:list' %}">Effacer</a>{% endif %}
+    </form>
     <p>{{ students|length }} étudiant{{ students|length|pluralize }}</p>
     <table>
         <tr>
