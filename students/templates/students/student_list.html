@@ -14,13 +14,12 @@
         <tr>
             <td>{{ student.id }}</td>
             <td>
-                <a href="{% url 'student_detail' student.id %}">{{ student.first_name }}</a>
-                <td>
-    <a href="{% url 'students_by_class' student.classe %}">{{ student.classe }}</a>
-               </td>
+                <a href="{% url 'students:detail' student.id %}">{{ student.first_name }}</a>
             </td>
             <td>{{ student.last_name|upper }}</td>
-            <td>{{ student.classe }}</td>
+            <td>
+                <a href="{% url 'students:by_class' student.classe %}">{{ student.classe }}</a>
+            </td>
             <td>
                 {% if student.active %}Actif{% else %}Inactif{% endif %}
             </td>
