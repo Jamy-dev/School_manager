@@ -8,6 +8,7 @@ class Student(models.Model):
     classe = models.CharField("classe", max_length=10)
     active = models.BooleanField("actif", default=True)
     birth_date = models.DateField("date de naissance", null=True, blank=True)
+    phone = models.CharField("téléphone", max_length=20, blank=True, default="")
     created_at = models.DateTimeField("inscrit le", auto_now_add=True)
 
     class Meta:

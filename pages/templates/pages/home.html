@@ -5,6 +5,7 @@
 {% block content %}
     <h1>Bienvenue dans School Manager</h1>
     <p>Établissement : <strong>{{ school_name }}</strong></p>
-    <p>Nombre de classes : {{ nb_classes }}</p>
-<a href="{% url 'students:list' %}">Voir la liste des étudiants</a>
+    <p>Étudiants inscrits : {{ nb_students }}</p>
+    <p>Étudiants actifs : {{ nb_active }}</p>
+    <a href="{% url 'students:list' %}">Voir la liste des étudiants</a>
 {% endblock %}
