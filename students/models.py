@@ -11,7 +11,6 @@ class Student(models.Model):
     created_at = models.DateTimeField("inscrit le", auto_now_add=True)
 
     class Meta:
-        ordering = ["last_name", "first_name"]
-
+        ordering = ["id"]
     def __str__(self):
         return f"{self.first_name} {self.last_name}"
