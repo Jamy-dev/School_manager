@@ -1,8 +1,8 @@
 from django.db.models import Q
-from django.shortcuts import get_object_or_404, render
+from django.shortcuts import get_object_or_404, redirect, render
 
+from .forms import StudentForm
 from .models import Student
-
 
 def student_list(request):
     query = request.GET.get("q", "").strip()
@@ -25,3 +25,14 @@ def students_by_class(request, classe):
     students = Student.objects.filter(classe=classe)
     context = {"students": students}
     return render(request, "students/student_list.html", context)
+
+def student_create(request):
+    if request.method == "POST":
+        form = StudentForm(request.POST)
+        if form.is_valid():
+            student = form.save()
+            return redirect("students:detail", id=student.id)
+    else:
+        form = StudentForm()
+    context = {"form": form, "title": "Inscrire un étudiant"}
+    return render(request, "students/student_form.html", context)
