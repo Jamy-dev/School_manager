@@ -1,6 +1,6 @@
 from django.db.models import Q
 from django.shortcuts import get_object_or_404, redirect, render
-
+from django.contrib import messages
 from .forms import StudentForm
 from .models import Student
 
@@ -31,6 +31,8 @@ def student_create(request):
         form = StudentForm(request.POST)
         if form.is_valid():
             student = form.save()
+            messages.success(request, f"{student} a été inscrit(e).")
+
             return redirect("students:detail", id=student.id)
     else:
         form = StudentForm()
