@@ -38,3 +38,25 @@ def student_create(request):
         form = StudentForm()
     context = {"form": form, "title": "Inscrire un étudiant"}
     return render(request, "students/student_form.html", context)
+
+def student_update(request, id):
+    student = get_object_or_404(Student, id=id)
+    if request.method == "POST":
+        form = StudentForm(request.POST, instance=student)
+        if form.is_valid():
+            student = form.save()
+            messages.success(request, f"{student} a été mis(e) à jour.")
+            return redirect("students:detail", id=student.id)
+    else:
+        form = StudentForm(instance=student)
+    context = {"form": form, "title": "Modifier un étudiant"}
+    return render(request, "students/student_form.html", context)
+
+def student_delete(request, id):
+    student = get_object_or_404(Student, id=id)
+    if request.method == "POST":
+        student.delete()
+        messages.success(request, f"{student} a été supprimé(e).")
+        return redirect("students:list")
+    context = {"student": student}
+    return render(request, "students/student_confirm_delete.html", context)
