@@ -15,3 +15,10 @@ class StudentForm(forms.ModelForm):
                 attrs={"type": "date"}, format="%Y-%m-%d"
             ),
         }
+    def clean_phone(self):
+        phone = self.cleaned_data["phone"].replace(" ", "")
+        if phone and (len(phone) != 9 or not phone.isascii() or not phone.isdigit()):
+            raise forms.ValidationError(
+                "Le numéro doit contenir 9 chiffres, par exemple 77 123 45 67."
+            )
+        return phone
