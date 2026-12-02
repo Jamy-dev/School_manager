@@ -40,6 +40,7 @@ INSTALLED_APPS = [
     "students",
     "pages",
     "teachers",
+    "accounts",
 ]
 
 MIDDLEWARE = [
@@ -128,3 +129,4 @@ MAILERS = {
         "BACKEND": "django.core.mail.backends.console.EmailBackend",
     },
 }
+LOGIN_URL="accounts:login"
