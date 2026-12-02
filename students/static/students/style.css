@@ -1,7 +1,7 @@
 body {
     font-family: Arial, sans-serif;
     margin: 0;
-    background: #f5f8f6;
+    background: #f2ebe1;
     color: #1f1e1b;
 }
 header {
@@ -16,7 +16,7 @@ main { padding: 24px 32px; }
 h1 { color: #694C21; }
 table { border-collapse: collapse; width: 100%; background: white; }
 th { background: #694C21; color: white; text-align: left; }
-th, td { padding: 8px 12px; border-bottom: 1px solid #d7e3dc; }
+th, td { padding: 8px 12px; border-bottom: 1px solid #E3CAA6; }
 footer { padding: 16px 32px; color: #9F7332; font-size: 13px; }
 header a.active {
     font-weight: bold;
