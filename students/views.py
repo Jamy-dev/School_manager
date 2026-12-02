@@ -3,7 +3,9 @@ from django.shortcuts import get_object_or_404, redirect, render
 from django.contrib import messages
 from .forms import StudentForm
 from .models import Student
+from django.contrib.auth.decorators import login_required
 
+@login_required
 def student_list(request):
     query = request.GET.get("q", "").strip()
     students = Student.objects.all()
@@ -14,18 +16,19 @@ def student_list(request):
     context = {"students": students, "query": query}
     return render(request, "students/student_list.html", context)
 
-
+@login_required
 def student_detail(request, id):
     student = get_object_or_404(Student, id=id)
     context = {"student": student}
     return render(request, "students/student_detail.html", context)
 
-
+@login_required
 def students_by_class(request, classe):
     students = Student.objects.filter(classe=classe)
     context = {"students": students}
     return render(request, "students/student_list.html", context)
 
+@login_required
 def student_create(request):
     if request.method == "POST":
         form = StudentForm(request.POST)
@@ -39,6 +42,7 @@ def student_create(request):
     context = {"form": form, "title": "Inscrire un étudiant"}
     return render(request, "students/student_form.html", context)
 
+@login_required
 def student_update(request, id):
     student = get_object_or_404(Student, id=id)
     if request.method == "POST":
@@ -52,6 +56,7 @@ def student_update(request, id):
     context = {"form": form, "title": "Modifier un étudiant"}
     return render(request, "students/student_form.html", context)
 
+@login_required
 def student_delete(request, id):
     student = get_object_or_404(Student, id=id)
     if request.method == "POST":

@@ -1,8 +1,9 @@
 from django.shortcuts import render
 
 from students.models import Student
+from django.contrib.auth.decorators import login_required
 
-
+@login_required
 def home(request):
     context = {
         "school_name": "Lycée d'Excellence de Dakar",
