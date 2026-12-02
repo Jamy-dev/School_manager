@@ -51,3 +51,5 @@ button {
     from { opacity: 0; transform: translateY(-10px); }
     to { opacity: 1; transform: translateY(0); }
 }
+.user-box { display: flex; align-items: center; gap: 12px; }
+.user-box form { margin: 0; }

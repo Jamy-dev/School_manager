@@ -10,6 +10,17 @@
     <header>
         <strong>School Manager</strong>
         <nav>
+            {% if user.is_authenticated %}
+    <div class="user-box">
+        <span>Bonjour {{ user.username }}</span>
+        <form method="post" action="{% url 'accounts:logout' %}">
+            {% csrf_token %}
+            <button type="submit">Se déconnecter</button>
+        </form>
+    </div>
+{% else %}
+    <a href="{% url 'accounts:login' %}">Se connecter</a>
+{% endif %}
             {% url 'pages:home' as home_url %}
             {% url 'students:list' as students_url %}
             {% url 'teachers:list' as teachers_url %}
