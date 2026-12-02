@@ -35,6 +35,19 @@ button {
     padding: 10px 18px; border-radius: 4px; cursor: pointer;
 }
 .btn-danger { background: #a12a1e; }
-.message { padding: 10px 14px; border-radius: 4px; margin-bottom: 16px; }
-.message.success { background: #e3f1ea; color: #0c4b33; }
-.message.error { background: #fce9e7; color: #a12a1e; }
+.message {
+    padding: 14px 18px;
+    border-radius: 6px;
+    margin-bottom: 20px;
+    font-weight: bold;
+    border-left: 6px solid;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+    animation: message-in 0.4s ease-out;
+}
+.message.success { background: #d4edda; color: #0c4b33; border-color: #0c4b33; }
+.message.error { background: #f8d7da; color: #a12a1e; border-color: #a12a1e; }
+
+@keyframes message-in {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
